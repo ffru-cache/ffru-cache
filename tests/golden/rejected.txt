@@ -1,0 +1,32 @@
+# Configurations the original implementation accepted although K * floor(a * N) <= N,
+# which lets every timestamp fill up at once.  Its own consistency checks fail on most
+# of them.  The library must reject all of them with FFRU_ERR_ITEMS_PER_TIMESTAMP.
+#
+# name strategy cuckoo_k capacity K D a key_length value_length hash workload seed universe ops
+c003 ffri_d_drunken 2 16 16 4 0.1 8 8 murmurhash64a 3 1003 4 3000
+c004 ffru_d_drunken_absolute 2 16 16 4 0.1 8 8 murmurhash64a 0 1004 32 3000
+c005 ffru_d_drunken_relative 2 16 16 4 0.1 8 8 murmurhash64a 1 1005 32 3000
+c012 ffri_d_drunken 2 16 100 5 0.05 8 8 murmurhash64a 0 1012 4 3000
+c013 ffru_d_drunken_absolute 2 16 100 5 0.05 8 8 murmurhash64a 1 1013 4 3000
+c014 ffru_d_drunken_relative 2 16 100 5 0.05 8 8 murmurhash64a 2 1014 4 3000
+c054 ffri_d_drunken 3 24 12 6 0.1 8 8 murmurhash64a 2 1054 48 3000
+c055 ffru_d_drunken_absolute 3 24 12 6 0.1 8 8 murmurhash64a 3 1055 48 3000
+c056 ffru_d_drunken_relative 3 24 12 6 0.1 8 8 murmurhash64a 0 1056 192 3000
+c057 ffri_clock 3 24 3 2 0.34 8 8 murmurhash64a 1 1057 192 3000
+c058 ffru_clock_absolute 3 24 3 2 0.34 8 8 murmurhash64a 2 1058 192 3000
+c059 ffru_clock_relative 3 24 3 2 0.34 8 8 murmurhash64a 3 1059 192 3000
+c102 ffri_clock 4 32 3 2 0.34 8 8 murmurhash64a 2 1102 64 3000
+c103 ffru_clock_absolute 4 32 3 2 0.34 8 8 murmurhash64a 3 1103 64 3000
+c104 ffru_clock_relative 4 32 3 2 0.34 8 8 murmurhash64a 0 1104 256 3000
+c105 ffri_clock 4 32 4 2 0.27 8 8 murmurhash64a 1 1105 256 3000
+c106 ffru_clock_absolute 4 32 4 2 0.27 8 8 murmurhash64a 2 1106 256 3000
+c107 ffru_clock_relative 4 32 4 2 0.27 8 8 murmurhash64a 3 1107 256 3000
+c108 ffri_clock 4 32 5 2 0.21 8 8 murmurhash64a 0 1108 8 3000
+c109 ffru_clock_absolute 4 32 5 2 0.21 8 8 murmurhash64a 1 1109 8 3000
+c110 ffru_clock_relative 4 32 5 2 0.21 8 8 murmurhash64a 2 1110 8 3000
+c111 ffri_clock 4 32 8 4 0.126 8 8 murmurhash64a 3 1111 8 3000
+c112 ffru_clock_absolute 4 32 8 4 0.126 8 8 murmurhash64a 0 1112 64 3000
+c113 ffru_clock_relative 4 32 8 4 0.126 8 8 murmurhash64a 1 1113 64 3000
+c135 ffri_clock 4 256 8 4 0.126 8 8 murmurhash64a 3 1135 64 3000
+c136 ffru_clock_absolute 4 256 8 4 0.126 8 8 murmurhash64a 0 1136 512 3000
+c137 ffru_clock_relative 4 256 8 4 0.126 8 8 murmurhash64a 1 1137 512 3000
